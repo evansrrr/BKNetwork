@@ -17,8 +17,8 @@ jobs:
     name: Go (linux, race detector)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
@@ -38,7 +38,7 @@ jobs:
           # Floor, not a target: it only stops a silent slide. Raise it as the
           # suite grows rather than lowering it.
           awk -v c="$total" 'BEGIN { if (c + 0 < 35) { printf "coverage %.1f%% is below the 35%% floor\n", c; exit 1 } }'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: go-coverage
           path: coverage.out
@@ -51,8 +51,8 @@ jobs:
     # linux job above cannot even build the Windows specific files.
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
@@ -69,8 +69,8 @@ jobs:
     name: Frontend checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Syntax, CSP markup and element ids
@@ -83,8 +83,8 @@ jobs:
     # was the condition this job was waiting for: it now gates, so a new finding
     # blocks the change that introduces it.
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
@@ -99,8 +99,8 @@ jobs:
     # Same as static-analysis: it gates now. The report only covers
     # vulnerabilities the code actually calls, so a hit is actionable.
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
@@ -124,8 +124,8 @@ jobs:
             target: x86_64-apple-darwin
     runs-on: ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
